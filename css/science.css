@@ -1,0 +1,299 @@
+/* Science Page Styles */
+
+body {
+    background-color: #F3FAFD;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Announcement Bar - Solid color */
+.announcement-bar {
+    background: #F3FAFD;
+    color: #484848;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+/* Navigation - Permanent dark state */
+.navbar,
+.navbar.scrolled,
+.navbar.menu-open {
+    background: #DEE5E8;
+}
+
+.nav-item {
+    color: #484848;
+}
+
+/* Show only black logo */
+.logo-white {
+    opacity: 0;
+}
+
+.logo-black {
+    opacity: 1;
+}
+
+/* Mobile menu toggle - no filter (show black icon) */
+.mobile-menu-toggle img {
+    filter: none;
+}
+
+/* Main Content */
+.science-content {
+    padding: 200px 3em 80px;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Section Titles */
+.section-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #484848;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0 0 2em 0;
+}
+
+.section-title.centered {
+    text-align: center;
+}
+
+/* Article Finder Section */
+.article-finder {
+    margin-bottom: 4em;
+}
+
+.search-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.5em;
+}
+
+.search-input {
+    width: 300px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #484848;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #484848;
+    padding: 0.5em 0;
+    outline: none;
+}
+
+.search-input::placeholder {
+    color: #484848;
+    opacity: 0.6;
+}
+
+/* Publications Section */
+.publications-section {
+    margin-bottom: 5em;
+}
+
+/* Relevant Articles Section */
+.relevant-section {
+    margin-bottom: 5em;
+}
+
+/* Articles Grid */
+.articles-grid {
+    display: grid;
+    gap: 2em;
+}
+
+.publications-grid {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 60%;
+    margin: 0 auto;
+}
+
+.relevant-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+/* Article Item */
+.article-item {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    aspect-ratio: 3/4;
+    display: block;
+    text-decoration: none;
+}
+
+.article-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.article-item:hover img {
+    transform: scale(1.02);
+}
+
+/* Article Overlay */
+.article-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.article-item:hover .article-overlay {
+    opacity: 1;
+}
+
+.article-info {
+    text-align: center;
+    padding: 2em;
+}
+
+.article-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #ffffff;
+    margin: 0 0 0.5em 0;
+}
+
+.article-author {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 300;
+    color: #ffffff;
+    margin: 0;
+}
+
+/* Carousel Indicators - Hidden on Desktop */
+.carousel-indicators {
+    display: none;
+    justify-content: center;
+    gap: 0.5em;
+    margin-top: 1.5em;
+}
+
+.indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #484848;
+    opacity: 0.3;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.indicator.active {
+    opacity: 1;
+}
+
+/* Footer - Reduced top margin */
+.footer-section {
+    margin-top: 4em;
+}
+
+/* Responsive - Tablet */
+@media (max-width: 1024px) {
+    .science-content {
+        padding: 180px 2em 60px;
+    }
+
+    .relevant-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Responsive - Mobile */
+@media (max-width: 768px) {
+    .science-content {
+        padding: 230px 0 60px;
+    }
+
+    .section-title {
+        font-size: 16px;
+        padding: 0 1.5em;
+    }
+
+    .search-input {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    /* Add spacing to Article Finder section */
+    .article-finder {
+        margin-bottom: 6.5em;
+    }
+
+    /* Remove max-width constraint on mobile for publications */
+    .publications-grid {
+        max-width: 100%;
+    }
+
+    /* Mobile Carousel Layout */
+    .articles-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        gap: 1em;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none; /* Firefox */
+        -ms-overflow-style: none; /* IE and Edge */
+        padding: 0 1em;
+        margin-left: 1em;
+    }
+
+    .articles-grid::-webkit-scrollbar {
+        display: none; /* Chrome, Safari, Opera */
+    }
+
+    .article-item {
+        flex: 0 0 calc(100% - 2em);
+        scroll-snap-align: start;
+        aspect-ratio: 1/1;
+    }
+
+    /* Show carousel indicators on mobile */
+    .carousel-indicators {
+        display: flex;
+    }
+
+    /* Mobile overlay - always visible on tap */
+    .article-overlay {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .article-item.show-overlay .article-overlay {
+        opacity: 1;
+        pointer-events: all;
+    }
+
+    .footer-section {
+        padding-top: 3em;
+        padding: 2em;
+    }
+
+    .footer-column h3, .footer-column a {
+        font-size: 15px;
+    }
+
+    .footer-column h3 {
+        font-weight: 400;
+    }
+}

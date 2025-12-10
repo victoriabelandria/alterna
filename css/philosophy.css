@@ -1,0 +1,205 @@
+/* Philosophy Page Styles */
+
+body {
+    background-color: #F3FAFD;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Announcement Bar - Solid color */
+.announcement-bar {
+    background: #F3FAFD;
+    color: #484848;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+/* Navigation - Permanent dark state */
+.navbar,
+.navbar.scrolled,
+.navbar.menu-open {
+    background: #DEE5E8;
+}
+
+.nav-item {
+    color: #484848;
+}
+
+/* Show only black logo */
+.logo-white {
+    opacity: 0;
+}
+
+.logo-black {
+    opacity: 1;
+}
+
+/* Mobile menu toggle - no filter (show black icon) */
+.mobile-menu-toggle img {
+    filter: none;
+}
+
+/* Main Content */
+.philosophy-content {
+    padding: 200px 3em 80px;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 75%;
+}
+
+/* Philosophy Title */
+.philosophy-title {
+    font-family: 'Compendium', serif;
+    font-size: 3.5em;
+    font-weight: 400;
+    color: #484848;
+
+    text-align: center;
+}
+
+/* Philosophy Text Container */
+.philosophy-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5em;
+}
+
+/* Opening Paragraph */
+.opening-paragraph {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: #484848;
+    margin: 0 0 1em 0;
+}
+
+/* Philosophy Sections */
+.philosophy-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+}
+
+.philosophy-section h2 {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #484848;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0;
+}
+
+.philosophy-section p {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: #484848;
+    margin: 0;
+}
+
+/* Laboratory Images */
+.lab-images {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1em;
+    margin-top: 4em;
+    margin-bottom: 1em;
+}
+
+.lab-images img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+}
+
+/* Laboratory Caption */
+.lab-caption {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: #484848;
+    text-align: left;
+    margin: 0;
+    letter-spacing: 0.03em;
+}
+
+/* Footer - Reduced top margin for non-landing pages */
+.footer-section {
+    margin-top: 4em;
+}
+
+/* Responsive - Tablet */
+@media (max-width: 1024px) {
+    .philosophy-content {
+        padding: 180px 2em 60px;
+    }
+
+    .philosophy-title {
+        font-size: 26px;
+    }
+
+    .lab-images {
+        gap: 0.75em;
+        margin-top: 3em;
+    }
+}
+
+/* Responsive - Mobile */
+@media (max-width: 768px) {
+    .philosophy-content {
+        padding: 150px 1.5em 60px;
+        width: 90%;
+    }
+
+    .philosophy-title {
+        font-size: 38px;
+        margin-top: 1em;
+        text-align: left;
+    }
+
+    .philosophy-text {
+        gap: 2em;
+    }
+
+    .opening-paragraph {
+        font-size: 15px;
+    }
+
+    .philosophy-section h2 {
+        font-size: 15px;
+    }
+
+    .philosophy-section p {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .lab-images {
+        grid-template-columns: 1fr;
+        gap: 1em;
+        margin-top: 3em;
+    }
+
+    .lab-images img {
+        aspect-ratio: 16/10;
+    }
+
+    .lab-caption {
+        font-size: 13px;
+    }
+    .footer-section {
+    padding-top: 3em;
+    padding: 2em;
+}
+
+.footer-column h3, .footer-column a {
+    font-size: 15px;
+}
+.footer-column h3 {
+    font-weight: 400;
+}
+}

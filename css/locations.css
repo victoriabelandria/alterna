@@ -1,0 +1,232 @@
+/* Locations Page Styles */
+
+body {
+    background-color: #F3FAFD;
+    overflow-y: auto;
+}
+
+/* Announcement Bar */
+.announcement-bar {
+    background: #F3FAFD;
+    color: #484848;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+/* Navigation - Permanent dark state */
+.navbar,
+.navbar.scrolled,
+.navbar.menu-open {
+    background: #DEE5E8;
+}
+
+.nav-item {
+    color: #484848;
+}
+
+/* Show only black logo */
+.logo-white {
+    opacity: 0;
+}
+
+.logo-black {
+    opacity: 1;
+}
+
+/* Mobile menu toggle - no filter (show black icon) */
+.mobile-menu-toggle img {
+    filter: none;
+}
+
+/* Main Container Wrapper */
+.locations-wrapper {
+    width: 80%;
+    margin: 0 auto;
+    padding: 200px 0 8em;
+}
+
+/* Locations Title */
+.locations-title {
+    font-family: 'Compendium', serif;
+    font-size: 3.5em;
+    font-weight: 400;
+    color: #484848;
+    text-align: center;
+    
+}
+
+/* Main Container */
+.locations-container {
+    display: flex;
+    height: calc(100vh - 200px);
+    min-height: 600px;
+}
+
+/* Left Side: Map Section */
+.map-section {
+    width: 50%;
+    height: 100%;
+    position: relative;
+}
+
+.map-section iframe {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Right Side: Locations List */
+.locations-list {
+    width: 50%;
+    height: 100%;
+    padding: 3em;
+    background: #F3FAFD;
+    overflow-y: auto;
+}
+
+/* Locations Header */
+.locations-header {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #000000;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0 0 3em 0;
+}
+
+/* Location Card */
+.location-card {
+    margin-bottom: 2.5em;
+    padding-bottom: 2.5em;
+    border-bottom: 1px solid #DDDDDD;
+}
+
+.location-card.last {
+    border-bottom: none;
+}
+
+/* Location Name */
+.location-name {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #000000;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0 0 0.5em 0;
+}
+
+/* Location Services */
+.location-services {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #666666;
+    margin: 0.5em 0 0.25em 0;
+}
+
+/* Location Hours */
+.location-hours {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #666666;
+    margin: 0.25em 0 1em 0;
+}
+
+/* Schedule Link */
+.location-schedule {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #000000;
+    text-decoration: underline;
+    display: inline-block;
+    margin-top: 1em;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.location-schedule:hover {
+    opacity: 0.7;
+}
+
+/* Footer */
+.footer-section {
+    margin-top: 0;
+}
+
+/* Responsive - Tablet */
+@media (max-width: 1024px) {
+    .locations-wrapper {
+        width: 90%;
+    }
+
+    .locations-list {
+        padding: 2em;
+    }
+}
+
+/* Responsive - Mobile */
+@media (max-width: 768px) {
+    .locations-wrapper {
+        width: 90%;
+        padding: 150px 1.5em 4em;
+    }
+
+    .locations-title {
+        font-size: 38px;
+        margin: 1em 0 0.5em 0;
+        text-align: center;
+    }
+
+    .locations-container {
+        flex-direction: column;
+        height: auto;
+        min-height: auto;
+    }
+
+    .map-section {
+        width: 100%;
+        height: 400px;
+    }
+
+    .locations-list {
+        width: 100%;
+        height: auto;
+        padding: 21.em 1.5em;
+    }
+
+    .locations-header {
+        font-size: 14px;
+        margin-bottom: 2em;
+    }
+
+    .location-name {
+        font-size: 14px;
+    }
+
+    .location-services,
+    .location-hours {
+        font-size: 14px;
+    }
+
+    .location-schedule {
+        font-size: 14px;
+    }
+
+    .footer-section {
+        padding-top: 3em;
+        padding: 2em;
+    }
+
+    .footer-column h3, .footer-column a {
+        font-size: 15px;
+    }
+
+    .footer-column h3 {
+        font-weight: 400;
+    }
+
+}

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alterna - Genetic Modifications</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://use.typekit.net/fcu7kgj.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- Background -->
+    <div class="background"></div>
+
+    <!-- Splash Screen (10 seconds) -->
+    <div class="screen active" id="splash">
+        <script type="module" src="https://unpkg.com/@splinetool/viewer@1.12.0/build/spline-viewer.js"></script>
+        <spline-viewer url="https://prod.spline.design/m4JjWQYSd9zhHPHK/scene.splinecode"></spline-viewer>
+        <button class="btn-primary-skip" onclick="transitionToLanding()">Skip intro</button>
+    </div>
+
+    <!-- Welcome Screen -->
+    <div class="screen" id="welcome">
+        <div class="content">
+            <h1>Welcome to Alterna</h1>
+            <p class="tagline">Your genetics are singular. Our bespoke modifications achieve<br>90% greater precision
+                when crafted to your unique blueprint.</p>
+            <p class="cta-text">Ready for your curated consultation?</p>
+            <button class="btn-primary" onclick="startQuiz()">Begin consultation</button>
+        </div>
+    </div>
+
+    <!-- Quiz Screen 1: Transformation Pace -->
+    <div class="screen" id="quiz-1">
+        <div class="progress-bar">
+            <div class="progress-fill" style="height: 20%"></div>
+        </div>
+        <div class="content">
+            <div class="quiz-card">
+                <h2>Your ideal transformation happens...</h2>
+                <div class="options">
+                    <button class="option-btn" data-value="gradually" onclick="selectOption(1, 'gradually', this)">
+                        <span class="option-title">Gradually</span>
+                        <span class="option-desc">I want to evolve slowly, adjusting as I go</span>
+                    </button>
+                    <button class="option-btn" data-value="decisively" onclick="selectOption(1, 'decisively', this)">
+                        <span class="option-title">Decisively</span>
+                        <span class="option-desc">I know exactly what I want</span>
+                    </button>
+                    <button class="option-btn" data-value="experimentally"
+                        onclick="selectOption(1, 'experimentally', this)">
+                        <span class="option-title">Experimentally</span>
+                        <span class="option-desc">I want to try different versions of myself</span>
+                    </button>
+                    <button class="option-btn" data-value="completely" onclick="selectOption(1, 'completely', this)">
+                        <span class="option-title">Completely</span>
+                        <span class="option-desc">I'm ready for total change</span>
+                    </button>
+                </div>
+            </div>
+            <button class="btn-next" onclick="nextQuestion(2)">Next</button>
+        </div>
+        <p class="disclaimer">Your responses are confidential and used solely to personalize your consultation.</p>
+    </div>
+
+    <!-- Quiz Screen 2: Comfort Level Slider -->
+    <div class="screen" id="quiz-2">
+        <div class="progress-bar">
+            <div class="progress-fill" style="height: 40%"></div>
+        </div>
+        <div class="content">
+            <div class="quiz-card">
+                <h2>How comfortable do you feel with direct human genetic modification?</h2>
+                <div class="slider-container">
+                    <input type="range" min="0" max="100" value="50" class="slider" id="comfortSlider">
+                    <div class="slider-labels">
+                        <span>Not so comfortable</span>
+                        <span>Very comfortable</span>
+                    </div>
+                </div>
+            </div>
+            <button class="btn-next" onclick="nextQuestion(3)">Next</button>
+        </div>
+        <p class="disclaimer">Your responses are confidential and used solely to personalize your consultation.</p>
+    </div>
+
+    <!-- Quiz Screen 3: Change Comfort -->
+    <div class="screen" id="quiz-3">
+        <div class="progress-bar">
+            <div class="progress-fill" style="height: 60%"></div>
+        </div>
+        <div class="content">
+            <div class="quiz-card">
+                <h2>How comfortable are you with change?</h2>
+                <div class="options">
+                    <button class="option-btn" data-value="consistency" onclick="selectOption(3, 'consistency', this)">
+                        <span class="option-title">I prefer consistency</span>
+                    </button>
+                    <button class="option-btn" data-value="small" onclick="selectOption(3, 'small', this)">
+                        <span class="option-title">I enjoy small adjustments</span>
+                    </button>
+                    <button class="option-btn" data-value="transformation"
+                        onclick="selectOption(3, 'transformation', this)">
+                        <span class="option-title">I welcome transformation</span>
+                    </button>
+                    <button class="option-btn" data-value="anything" onclick="selectOption(3, 'anything', this)">
+                        <span class="option-title">I am ready for anything</span>
+                    </button>
+                </div>
+            </div>
+            <button class="btn-next" onclick="nextQuestion(4)">Next</button>
+        </div>
+        <p class="disclaimer">Your responses are confidential and used solely to personalize your consultation.</p>
+    </div>
+
+    <!-- Quiz Screen 4: Permanence -->
+    <div class="screen" id="quiz-4">
+        <div class="progress-bar">
+            <div class="progress-fill" style="height: 80%"></div>
+        </div>
+        <div class="content">
+            <div class="quiz-card">
+                <h2>How permanent are the changes you've made to your body?</h2>
+                <div class="options">
+                    <button class="option-btn" data-value="reversible" onclick="selectOption(4, 'reversible', this)">
+                        <span class="option-title">Fully reversible</span>
+                        <span class="option-desc">Makeup, styling, temporary changes</span>
+                    </button>
+                    <button class="option-btn" data-value="semi-permanent"
+                        onclick="selectOption(4, 'semi-permanent', this)">
+                        <span class="option-title">Semi-permanent</span>
+                        <span class="option-desc">Fillers, color treatments, minor procedures</span>
+                    </button>
+                    <button class="option-btn" data-value="permanent" onclick="selectOption(4, 'permanent', this)">
+                        <span class="option-title">Permanent alterations</span>
+                        <span class="option-desc">Surgical modifications, structural changes, tattoos, implants</span>
+                    </button>
+                    <button class="option-btn" data-value="none" onclick="selectOption(4, 'none', this)">
+                        <span class="option-title">No changes so far</span>
+                    </button>
+                </div>
+            </div>
+            <button class="btn-next" onclick="nextQuestion(5)">Next</button>
+        </div>
+        <p class="disclaimer">Your responses are confidential and used solely to personalize your consultation.</p>
+    </div>
+
+    <!-- Quiz Screen 5: Features (Multi-select) -->
+    <div class="screen" id="quiz-5">
+        <div class="progress-bar">
+            <div class="progress-fill" style="height: 100%"></div>
+        </div>
+        <div class="content">
+            <div class="quiz-card">
+                <h2>Which features do you think about most?</h2>
+                <div class="options">
+                    <button class="option-btn multi-select" data-value="hair" onclick="toggleMultiSelect(this, 'hair')">
+                        <span class="option-title">Hair</span>
+                    </button>
+                    <button class="option-btn multi-select" data-value="skin" onclick="toggleMultiSelect(this, 'skin')">
+                        <span class="option-title">Skin</span>
+                    </button>
+                    <button class="option-btn multi-select" data-value="eyes" onclick="toggleMultiSelect(this, 'eyes')">
+                        <span class="option-title">Eyes</span>
+                    </button>
+                    <button class="option-btn multi-select" data-value="bone" onclick="toggleMultiSelect(this, 'bone')">
+                        <span class="option-title">Bone Structure</span>
+                    </button>
+                    <button class="option-btn multi-select" data-value="weight"
+                        onclick="toggleMultiSelect(this, 'weight')">
+                        <span class="option-title">Weight</span>
+                    </button>
+                    <button class="option-btn multi-select" data-value="height"
+                        onclick="toggleMultiSelect(this, 'height')">
+                        <span class="option-title">Height</span>
+                    </button>
+                </div>
+            </div>
+            <button class="btn-final" onclick="completeQuiz()">Finish</button>
+        </div>
+        <p class="disclaimer">Your responses are confidential and used solely to personalize your consultation.</p>
+    </div>
+
+    <!-- Completion Screen -->
+    <div class="screen" id="completion">
+        <div class="content">
+            <h1>Your consultation is complete</h1>
+            <p class="tagline">We're analyzing your unique blueprint to curate<br>our genetic modifications.</p>
+            <button class="btn-primary" onclick="transitionToLanding()">Explore Alterna</button>
+        </div>
+        <p class="disclaimer">Your responses are confidential and used solely to personalize your consultation.</p>
+    </div>
+
+    <script src="js/quiz.js"></script>
+</body>
+
+</html>

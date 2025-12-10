@@ -1,0 +1,522 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    color: #ffffff;
+    overflow-x: hidden;
+    min-height: 100vh;
+    opacity: 1;
+    transition: opacity 0.6s ease;
+}
+
+/* Background */
+.background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('../images/bg.png') center/cover no-repeat;
+    z-index: -1;
+}
+
+/* Screen Container */
+.screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+    will-change: opacity;
+}
+
+.screen.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* Splash Screen */
+#splash {
+    z-index: 9999;
+}
+
+#splash spline-viewer {
+    width: 100%;
+    height: 100%;
+}
+
+/* Content Container */
+.content {
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* Quiz content - smaller size */
+.screen:not(#welcome):not(#splash):not(#completion) .content {
+    max-width: 560px;
+    padding: 1.5rem;
+}
+
+/* Typography */
+h1 {
+    font-size: 3.5em;
+}
+
+/* Welcome screen - Compendium font */
+#welcome h1 {
+    font-family: 'compendium', serif;
+    font-weight: 200;
+}
+
+/* Completion screen - same style as tagline */
+#completion h1 {
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+h2 {
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    margin-bottom: 2.5rem;
+}
+
+/* Quiz h2 - smaller */
+.screen:not(#welcome):not(#splash):not(#completion) h2 {
+    font-size: 14px;
+    margin-bottom: 1.5rem;
+}
+
+.tagline {
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.6;
+    margin-bottom: 3rem;
+    opacity: 0.95;
+}
+
+.cta-text {
+    font-size: 18px;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+}
+
+/* Glassmorphic Card */
+.quiz-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1rem;
+}
+
+#quiz-5 .quiz-card {
+    padding: 1.25rem 1.75rem;
+    margin-bottom: 0.75rem;
+}
+
+#quiz-5 .options {
+    gap: 0.5rem;
+}
+
+/* Buttons */
+
+.btn-primary-skip{
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #b2b2b2;
+    padding: 13px 13px;
+    font-size: 16px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: absolute;
+    top: 2em;
+    left: 3em;
+}
+
+.btn-primary-skip:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .btn-primary-skip {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+    }
+}
+
+.btn-primary {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    padding: 1rem 3rem;
+    font-size: 1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 0.5rem;
+}
+
+.btn-primary:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+/* .btn-text {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    padding: 0.75rem 1.5rem;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 0.5rem;
+} */
+
+/* .btn-text:hover {
+    color: rgba(255, 255, 255, 0.9);
+} */
+
+.btn-next, .btn-final {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    padding: 0.75rem 2rem;
+    font-size: 14px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+    margin-bottom: 5rem;
+}
+
+.btn-next:hover, .btn-final:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Progress Bar */
+.progress-bar {
+    position: fixed;
+    left: 3rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 5px;
+    height: 40%;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.5);
+    transition: height 0.6s ease;
+    border-radius: 10px;
+}
+
+/* Options */
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.option-btn {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    padding: 0.875rem 1.25rem;
+    font-size: 14px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.option-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.25);
+    transform: translateX(5px);
+}
+
+.option-btn.selected {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.option-title {
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.option-desc {
+    font-weight: 300;
+    font-size: 14px;
+    opacity: 0.85;
+}
+
+/* Slider */
+.slider-container {
+    margin: 2rem 0;
+}
+
+.slider {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.2);
+    outline: none;
+    border-radius: 10px;
+    margin: 2rem 0;
+}
+
+.slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.9);
+    cursor: pointer;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.slider::-webkit-slider-thumb:hover {
+    background: #ffffff;
+    transform: scale(1.1);
+}
+
+.slider::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.9);
+    cursor: pointer;
+    border-radius: 50%;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.slider::-moz-range-thumb:hover {
+    background: #ffffff;
+    transform: scale(1.1);
+}
+
+.slider-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-top: 1rem;
+}
+
+/* Disclaimer */
+.disclaimer {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.85rem;
+    opacity: 0.6;
+    text-align: center;
+    max-width: 600px;
+    padding: 0 1rem;
+    width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 28px;
+    }
+
+    h2 {
+        font-size: 1.25rem;
+    }
+
+    .tagline,
+    .cta-text {
+        font-size: 18px;
+    }
+
+    .quiz-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .progress-bar {
+        left: 1.5rem;
+    }
+
+    .content {
+        padding: 1rem;
+    }
+
+    .disclaimer {
+        bottom: 1rem;
+        font-size: 0.75rem;
+        padding: 0 1.5rem;
+    }
+}
+
+/* Welcome Screen Animations */
+#welcome h1,
+#welcome .tagline,
+#welcome .cta-text,
+#welcome .btn-primary,
+#welcome .btn-text {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+#welcome.active h1 {
+    animation: fadeInUp 800ms ease forwards;
+    animation-delay: 800ms;
+}
+
+#welcome.active .tagline {
+    animation: fadeInUp 800ms ease forwards;
+    animation-delay: 2800ms; /* 800 + 2000 */
+}
+
+#welcome.active .cta-text {
+    animation: fadeInUp 800ms ease forwards;
+    animation-delay: 4300ms; /* 2800 + 1500 */
+}
+
+#welcome.active .btn-primary {
+    animation: fadeInUp 800ms ease forwards;
+    animation-delay: 5300ms; /* 4300 + 400 */
+}
+
+#welcome.active .btn-text {
+    animation: fadeInUp 800ms ease forwards;
+    animation-delay: 5300ms; /* same as button, they appear together */
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Custom Cursor - More Aggressive */
+*, *::before, *::after {
+    cursor: none !important;
+}
+
+body {
+    cursor: none !important;
+}
+
+.custom-cursor {
+    position: fixed;
+    width: 1.5em;
+    height: 1.5em;
+    border-radius: 50%;
+    background: #ffffff;
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.8),
+                0 0 20px rgba(255, 255, 255, 0.5),
+                0 0 30px rgba(255, 255, 255, 0.3);
+    will-change: left, top;
+}
+
+/* Loading Screen */
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('../images/bg.png') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    opacity: 1;
+    transition: opacity 0.6s ease;
+}
+
+.loading-screen.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.loading-spinner {
+    position: relative;
+    width: 200px;
+    height: 200px;
+}
+
+/* Inner glowing circle (like your cursor) */
+.loading-spinner::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.8),
+                0 0 40px rgba(255, 255, 255, 0.5),
+                0 0 60px rgba(255, 255, 255, 0.3);
+}
+
+/* Animated outer border circle */
+.loading-spinner::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    border-top-color: rgba(255, 255, 255, 0.8);
+    border-right-color: rgba(255, 255, 255, 0.8);
+    animation: spin 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
